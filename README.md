@@ -9,6 +9,8 @@ de cada hora. É o projeto final da coleção e junta as peças dos anteriores:
 **ingestão → lake Delta com Spark → warehouse com dbt → orquestração com Airflow → painel e
 Tableau, com CI no GitHub Actions.**
 
+**[Ver o dashboard no Tableau Public](https://public.tableau.com/app/profile/lucas.goncalves7373/viz/taxis_nyc_painel/Quandoeonde)**
+
 ## O problema
 
 Uma operadora de frota, ou a própria prefeitura, quer saber quando e onde há demanda, se o clima
@@ -152,10 +154,11 @@ viagens a pagam, somando US$ 44,2 milhões até setembro de 2026.
 - **Painel HTML:** [`output/painel/index.html`](output/painel/index.html) é gerado pela DAG
   `plataforma_painel` a cada atualização dos marts. É um arquivo só, que abre em qualquer
   navegador.
-- **Tableau Public:** as extrações estão em [`output/tableau/`](output/tableau/), e a
-  especificação completa, com perguntas, campos calculados, folhas, dashboards e publicação, em
-  [`tableau/ESPECIFICACAO.md`](tableau/ESPECIFICACAO.md). *Link do dashboard publicado: a
-  adicionar.*
+- **Tableau Public:** [**dashboard publicado**](https://public.tableau.com/app/profile/lucas.goncalves7373/viz/taxis_nyc_painel/Quandoeonde), com três painéis: "Quando e onde"
+  (mapa das zonas, demanda por dia e hora e rotas principais), "Clima, gorjeta e taxa" e
+  "Confiabilidade" (conciliação com o relatório oficial e números de qualidade). Ele usa as
+  extrações em [`output/tableau/`](output/tableau/), e a especificação, com perguntas, campos
+  calculados e folhas, está em [`tableau/ESPECIFICACAO.md`](tableau/ESPECIFICACAO.md).
 
 ## CI
 
@@ -245,7 +248,8 @@ docker compose exec airflow-scheduler python -m pytest -q tests   # todos
 
 ## Limitações
 
-- **Dashboard no Tableau:** ainda não foi publicado, porque a conta tem de ser criada por você.
+- **Dashboard no Tableau:** o Tableau Public não se conecta ao warehouse. Para atualizar, é
+  preciso abrir a pasta de trabalho, atualizar as extrações e publicar de novo.
 - **Divergência em aberto:** de março a maio de 2026, a contagem fica 3,2% a 3,7% acima da
   oficial, sem explicação.
 - **Uma estação de clima:** o clima é o de Central Park para a cidade toda.
