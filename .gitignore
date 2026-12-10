@@ -14,3 +14,9 @@ dbt/.user.yml
 spark-warehouse/
 metastore_db/
 derby.log
+
+# Arquivos locais do Tableau: pasta de trabalho, extrações e o mapa da TLC
+*.twb
+*.twbr
+*.hyper
+tableau/taxi_zones/
